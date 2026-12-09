@@ -59,9 +59,9 @@ interface ShakeTracker {
   lastY: number;
 }
 
-const TASKBAR_HEIGHT = 48;
-const ASSISTANT_SIZE = 80;
-const ASSISTANT_RENDER_SIZE = 100;
+const TASKBAR_HEIGHT = 56;
+const ASSISTANT_SIZE = 72;
+const ASSISTANT_RENDER_SIZE = 72;
 const MESSAGE_WIDTH = 260;
 const MESSAGE_HEIGHT = 96;
 const MENU_WIDTH = 220;
@@ -183,7 +183,15 @@ export const FloatingAssistant = ({
       viewportWidth,
       viewportHeight,
     }: PortalResolverContext) => {
-      const portalWidth = portalRect?.width || MESSAGE_WIDTH;
+      const maxAvailableWidth = Math.max(
+        165,
+        viewportWidth - triggerRect.width - OVERLAY_GAP - VIEWPORT_MARGIN * 2,
+      );
+      const targetWidth =
+        viewportWidth < 640
+          ? Math.min(210, maxAvailableWidth)
+          : MESSAGE_WIDTH;
+      const portalWidth = targetWidth;
       const portalHeight = portalRect?.height || 0;
       const hasSpaceLeft =
         triggerRect.left >= portalWidth + OVERLAY_GAP + VIEWPORT_MARGIN;
@@ -208,7 +216,7 @@ export const FloatingAssistant = ({
           VIEWPORT_MARGIN,
           Math.max(VIEWPORT_MARGIN, maxTop),
         ),
-        width: MESSAGE_WIDTH,
+        width: targetWidth,
       };
     },
     [],
@@ -674,7 +682,7 @@ export const FloatingAssistant = ({
       >
         <div
           ref={assistantRef}
-          className="pointer-events-auto absolute z-[120] h-[6vw] w-[6vw] min-h-[100px] min-w-[100px] touch-none select-none font-retro"
+          className="pointer-events-auto absolute z-[120] h-[72px] w-[72px] touch-none select-none font-retro sm:h-[6vw] sm:w-[6vw] sm:min-h-[100px] sm:min-w-[100px]"
           style={assistantStyle}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}

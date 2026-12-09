@@ -389,7 +389,7 @@ export default function Home() {
 
   return (
     <main
-      className="desktop-texture min-h-screen overflow-hidden p-4 pb-14 font-retro text-retro-text sm:p-6"
+      className="desktop-texture relative h-[100dvh] min-h-[100dvh] overflow-hidden p-4 pb-14 font-retro text-retro-text sm:p-6"
       onContextMenu={handleDesktopContextMenu}
       onPointerCancel={handleDesktopPointerUp}
       onPointerDown={handleDesktopPointerDown}

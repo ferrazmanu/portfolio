@@ -96,7 +96,7 @@ export function Taskbar() {
     <footer className="retro-border fixed inset-x-0 bottom-0 z-[999] flex h-10 items-center gap-2 bg-retro-gray px-2 font-retro text-xs">
       <div ref={menuRef} className="relative">
         {isMenuOpen && (
-          <div className="retro-border absolute bottom-9 left-0 flex w-64 bg-retro-gray text-black shadow-retro">
+          <div className="retro-border absolute bottom-9 left-0 flex w-60 max-w-[calc(100vw-16px)] bg-retro-gray text-black shadow-retro sm:w-64">
             <div className="flex w-8 items-end justify-center bg-[#0b6f35] py-2 text-xs font-bold uppercase tracking-[0.18em] text-white [writing-mode:vertical-rl]">
               Menu Inicial
             </div>
@@ -155,14 +155,51 @@ export function Taskbar() {
         </button>
       </div>
 
-      <div className="retro-border-inset h-7 w-[3px] bg-[#d8d8d8]" />
+      <div className="retro-border-inset h-7 w-[3px] shrink-0 bg-[#d8d8d8]" />
 
-      <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+      <div className="taskbar-scroll flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">
+        {playerApp && (
+          <div className="retro-border-inset flex h-8 shrink-0 items-center gap-1 bg-[#d8d8d8] px-1 text-black">
+            <button
+              type="button"
+              className={`retro-button flex h-6 cursor-pointer items-center justify-center px-1.5 text-xs leading-none ${
+                playerStatus === "playing"
+                  ? "retro-border-inset bg-[#0b6f35] text-white"
+                  : ""
+              }`}
+              onClick={togglePlayPause}
+              aria-label={
+                playerStatus === "playing"
+                  ? t({ pt: "Pausar música", en: "Pause music" })
+                  : t({ pt: "Tocar música", en: "Play music" })
+              }
+              title={activeTrack.filename}
+            >
+              {playerStatus === "playing" ? "⏸" : "▶"}
+            </button>
+            <button
+              type="button"
+              className="flex h-6 max-w-28 cursor-pointer items-center gap-1 truncate px-1 text-xs font-bold hover:bg-[#0b6f35] hover:text-white focus:outline focus:outline-1 focus:outline-dotted focus:outline-black"
+              onClick={() => handleMenuWindowSelect(playerApp)}
+              aria-label={t({
+                pt: "Abrir player retrô",
+                en: "Open retro player",
+              })}
+              title={`${activeTrack.artist} — ${activeTrack.title}`}
+            >
+              <span aria-hidden="true">♪</span>
+              <span className="truncate">
+                {playerStatus === "playing" ? activeTrack.title : "Player"}
+              </span>
+            </button>
+          </div>
+        )}
+
         {windows.map((windowItem) => (
           <button
             key={windowItem.id}
             type="button"
-            className={`h-7 min-w-28 truncate px-2 text-left ${
+            className={`h-7 shrink-0 min-w-24 max-w-40 truncate px-2 text-left sm:min-w-28 ${
               activeWindowId === windowItem.id
                 ? "retro-border-inset bg-[#0b6f35] text-white"
                 : "retro-button"
@@ -175,52 +212,13 @@ export function Taskbar() {
         ))}
       </div>
 
-      <div className="retro-border-inset h-7 w-[3px] bg-[#d8d8d8]" />
+      <div className="retro-border-inset h-7 w-[3px] shrink-0 bg-[#d8d8d8]" />
 
-      {playerApp && (
-        <div className="retro-border-inset flex h-8 shrink-0 items-center gap-1 bg-[#d8d8d8] px-1 text-black">
-          <button
-            type="button"
-            className={`retro-button flex h-6 cursor-pointer items-center justify-center px-1.5 text-xs leading-none ${
-              playerStatus === "playing"
-                ? "retro-border-inset bg-[#0b6f35] text-white"
-                : ""
-            }`}
-            onClick={togglePlayPause}
-            aria-label={
-              playerStatus === "playing"
-                ? t({ pt: "Pausar música", en: "Pause music" })
-                : t({ pt: "Tocar música", en: "Play music" })
-            }
-            title={activeTrack.filename}
-          >
-            {playerStatus === "playing" ? "⏸" : "▶"}
-          </button>
-          <button
-            type="button"
-            className="flex h-6 max-w-28 cursor-pointer items-center gap-1 truncate px-1 text-xs font-bold hover:bg-[#0b6f35] hover:text-white focus:outline focus:outline-1 focus:outline-dotted focus:outline-black"
-            onClick={() => handleMenuWindowSelect(playerApp)}
-            aria-label={t({
-              pt: "Abrir player retrô",
-              en: "Open retro player",
-            })}
-            title={`${activeTrack.artist} — ${activeTrack.title}`}
-          >
-            <span aria-hidden="true">♪</span>
-            <span className="truncate">
-              {playerStatus === "playing"
-                ? activeTrack.title
-                : "Player"}
-            </span>
-          </button>
-        </div>
-      )}
-
-      <div className="retro-border-inset flex h-8 items-center gap-2 bg-[#d8d8d8] px-2 text-black">
+      <div className="retro-border-inset flex h-8 shrink-0 items-center gap-1.5 bg-[#d8d8d8] px-1.5 text-black sm:gap-2 sm:px-2">
         <TranslationButton />
-        <div className="flex min-w-[74px] flex-col items-center justify-center text-[11px] font-bold leading-tight tabular-nums">
+        <div className="flex flex-col items-center justify-center whitespace-nowrap text-[11px] font-bold leading-tight tabular-nums sm:min-w-[74px]">
           <span>{displayTime}</span>
-          <span>{displayDate}</span>
+          <span className="hidden sm:inline">{displayDate}</span>
         </div>
       </div>
 
