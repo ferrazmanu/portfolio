@@ -62,6 +62,10 @@ export const getWindowAssistantMessage = (id: WindowId): LocalizedText => {
       pt: "Currículo em PDF. Formal, direto e com menos comentários sarcásticos do que eu gostaria.",
       en: "Resume in PDF. Formal, direct, and with fewer sarcastic comments than I would like.",
     },
+    player: {
+      pt: "Player carregado. Se tocar Paramore no talo, eu finjo que é trilha sonora de deploy.",
+      en: "Player loaded. If Paramore blasts at full volume, I'll pretend it's deployment soundtrack.",
+    },
     trash:
       trashItems.length > 0
         ? {

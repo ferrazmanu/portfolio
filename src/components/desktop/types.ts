@@ -19,6 +19,7 @@ export type WindowId =
   | "resumePreview"
   | "contact"
   | "resume"
+  | "player"
   | "trash";
 
 export interface LocalizedText {
@@ -41,4 +42,5 @@ export interface DesktopAppConfig {
   position?: RetroWindowPosition;
   sizePreset: RetroWindowSizePreset;
   centerOnOpen?: boolean;
+  showOnDesktop?: boolean;
 }

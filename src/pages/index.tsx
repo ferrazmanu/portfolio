@@ -408,6 +408,7 @@ export default function Home() {
 
       <div className="absolute inset-x-0 bottom-12 top-0 z-10">
         {desktopApps
+          .filter((desktopApp) => desktopApp.showOnDesktop !== false)
           .map((desktopApp) => (
             <DesktopIcon
               key={desktopApp.id}

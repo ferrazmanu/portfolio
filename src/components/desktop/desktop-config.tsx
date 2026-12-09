@@ -1,5 +1,6 @@
 import {
   AboutIcon,
+  AudioIcon,
   ContactIcon,
   ExperienceIcon,
   FolderIcon,
@@ -16,6 +17,7 @@ import { ContactWindow } from "./windows/contact/contact-window";
 import { ExperienceWindow } from "./windows/experience/experience-window";
 import { GamesWindow } from "./windows/games/games-window";
 import { ImagesWindow } from "./windows/images/images-window";
+import { PlayerWindow } from "./windows/player/player-window";
 import { ProjectListWindow } from "./windows/projects/project-list-window";
 import { ResumeWindow } from "./windows/resume/resume-window";
 import { SkillsWindow } from "./windows/skills/skills-window";
@@ -101,6 +103,17 @@ export const desktopApps: DesktopAppConfig[] = [
     iconPosition: { x: 418, y: 398 },
     position: { x: 160, y: 210 },
     sizePreset: "sm",
+  },
+  {
+    id: "player",
+    title: { pt: "Player", en: "Player" },
+    label: { pt: "Player", en: "Player" },
+    icon: <AudioIcon />,
+    content: (t) => <PlayerWindow t={t} />,
+    iconPosition: { x: 0, y: 0 },
+    sizePreset: "md",
+    centerOnOpen: true,
+    showOnDesktop: false,
   },
   {
     id: "trash",

@@ -5,9 +5,12 @@ import {
 } from "@/components/desktop/desktop-assistant-messages";
 import { desktopApps } from "@/components/desktop/desktop-config";
 import type { DesktopAppConfig } from "@/components/desktop/types";
+import { PLAYER_TRACKS } from "@/components/desktop/windows/player/player-tracks";
+import { RetroAudioHost } from "@/components/desktop/windows/player/retro-audio-host";
 import { TranslationButton } from "@/components/translation-button";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAssistantStore } from "@/store/assistant-store";
+import { usePlayerStore } from "@/store/player-store";
 import { useWindowStore, type WindowInstance } from "@/store/window-store";
 
 export function Taskbar() {
@@ -21,6 +24,12 @@ export function Taskbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
+  const playerStatus = usePlayerStore((state) => state.status);
+  const currentTrackIndex = usePlayerStore((state) => state.currentIndex);
+  const togglePlayPause = usePlayerStore((state) => state.togglePlayPause);
+
+  const playerApp = desktopApps.find((app) => app.id === "player");
+  const activeTrack = PLAYER_TRACKS[currentTrackIndex];
 
   const t = ({ pt, en }: { pt: string; en: string }) =>
     handleTranslation({ text: pt, translation: en });
@@ -168,6 +177,45 @@ export function Taskbar() {
 
       <div className="retro-border-inset h-7 w-[3px] bg-[#d8d8d8]" />
 
+      {playerApp && (
+        <div className="retro-border-inset flex h-8 shrink-0 items-center gap-1 bg-[#d8d8d8] px-1 text-black">
+          <button
+            type="button"
+            className={`retro-button flex h-6 cursor-pointer items-center justify-center px-1.5 text-xs leading-none ${
+              playerStatus === "playing"
+                ? "retro-border-inset bg-[#0b6f35] text-white"
+                : ""
+            }`}
+            onClick={togglePlayPause}
+            aria-label={
+              playerStatus === "playing"
+                ? t({ pt: "Pausar música", en: "Pause music" })
+                : t({ pt: "Tocar música", en: "Play music" })
+            }
+            title={activeTrack.filename}
+          >
+            {playerStatus === "playing" ? "⏸" : "▶"}
+          </button>
+          <button
+            type="button"
+            className="flex h-6 max-w-28 cursor-pointer items-center gap-1 truncate px-1 text-xs font-bold hover:bg-[#0b6f35] hover:text-white focus:outline focus:outline-1 focus:outline-dotted focus:outline-black"
+            onClick={() => handleMenuWindowSelect(playerApp)}
+            aria-label={t({
+              pt: "Abrir player retrô",
+              en: "Open retro player",
+            })}
+            title={`${activeTrack.artist} — ${activeTrack.title}`}
+          >
+            <span aria-hidden="true">♪</span>
+            <span className="truncate">
+              {playerStatus === "playing"
+                ? activeTrack.title
+                : "Player"}
+            </span>
+          </button>
+        </div>
+      )}
+
       <div className="retro-border-inset flex h-8 items-center gap-2 bg-[#d8d8d8] px-2 text-black">
         <TranslationButton />
         <div className="flex min-w-[74px] flex-col items-center justify-center text-[11px] font-bold leading-tight tabular-nums">
@@ -175,6 +223,8 @@ export function Taskbar() {
           <span>{displayDate}</span>
         </div>
       </div>
+
+      <RetroAudioHost />
     </footer>
   );
 }

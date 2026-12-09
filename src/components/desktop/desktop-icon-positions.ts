@@ -16,5 +16,6 @@ export const initialIconPositions: Record<WindowId, DesktopIconPosition> = {
   resumePreview: { x: 0, y: 0 },
   contact: { x: 940, y: 238 },
   resume: { x: 418, y: 398 },
+  player: { x: 0, y: 0 },
   trash: { x: 900, y: 400 },
 };
