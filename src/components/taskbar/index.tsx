@@ -88,7 +88,7 @@ export function Taskbar() {
       <div ref={menuRef} className="relative">
         {isMenuOpen && (
           <div className="retro-border absolute bottom-9 left-0 flex w-64 bg-retro-gray text-black shadow-retro">
-            <div className="flex w-8 items-end justify-center bg-[#0b6f35] py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white [writing-mode:vertical-rl]">
+            <div className="flex w-8 items-end justify-center bg-[#0b6f35] py-2 text-xs font-bold uppercase tracking-[0.18em] text-white [writing-mode:vertical-rl]">
               Menu Inicial
             </div>
 
@@ -121,7 +121,7 @@ export function Taskbar() {
                   setIsMenuOpen(false);
                 }}
               >
-                <span className="retro-border-inset flex h-5 w-5 items-center justify-center bg-white text-[11px] text-black">
+                <span className="retro-border-inset flex h-5 w-5 items-center justify-center bg-white text-xs text-black">
                   ?
                 </span>
                 <span className="truncate font-bold">secret.assistant</span>

@@ -24,9 +24,9 @@ interface DragState {
   originY: number;
 }
 
-export const DESKTOP_ICON_WIDTH = 96;
-export const DESKTOP_ICON_HEIGHT = 88;
-export const DESKTOP_TASKBAR_HEIGHT = 48;
+export const DESKTOP_ICON_WIDTH = 114;
+export const DESKTOP_ICON_HEIGHT = 104;
+export const DESKTOP_TASKBAR_HEIGHT = 56;
 
 export function DesktopIcon({
   id,

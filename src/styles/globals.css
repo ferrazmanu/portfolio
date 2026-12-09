@@ -105,6 +105,10 @@
     var(--retro-scrollbar-track);
 }
 
+html {
+  font-size: 19px;
+}
+
 html,
 body {
   width: 100%;
@@ -186,7 +190,7 @@ li {
   }
 
   .desktop-label {
-    @apply mt-1 max-w-[88px] break-words bg-[#001b0f]/90 px-1 text-center text-[11px] leading-tight text-[#d6ffd8];
+    @apply mt-1 max-w-[6.5rem] break-words bg-[#001b0f]/90 px-1 text-center text-[0.75rem] leading-tight text-[#d6ffd8];
   }
 
   .selection-outline {
@@ -547,7 +551,7 @@ li {
 @media (max-width: 768px) {
   .retro-window-shell {
     left: 50% !important;
-    top: calc((100dvh - 48px) / 2) !important;
+    top: calc((100dvh - 56px) / 2) !important;
     width: calc(100vw - 24px) !important;
     transform: translate(-50%, -50%) !important;
   }

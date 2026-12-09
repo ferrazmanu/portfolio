@@ -47,7 +47,7 @@ interface ResizeState {
 
 const MIN_WIDTH = 320;
 const MIN_HEIGHT = 220;
-const TASKBAR_HEIGHT = 48;
+const TASKBAR_HEIGHT = 56;
 const VIEWPORT_MARGIN = 8;
 const WINDOW_DESIGN_WIDTH = 1200;
 const WINDOW_DESIGN_HEIGHT = 620;
@@ -56,11 +56,11 @@ const RETRO_WINDOW_SIZE_PRESETS: Record<
   RetroWindowSizePreset,
   RetroWindowSize
 > = {
-  xs: { width: 360, height: 260 },
-  sm: { width: 440, height: 320 },
-  md: { width: 520, height: 380 },
-  lg: { width: 620, height: 440 },
-  xl: { width: 720, height: 500 },
+  xs: { width: 410, height: 300 },
+  sm: { width: 500, height: 360 },
+  md: { width: 600, height: 430 },
+  lg: { width: 710, height: 500 },
+  xl: { width: 820, height: 570 },
 };
 
 const getCenteredPosition = (size: RetroWindowSize): RetroWindowPosition => ({

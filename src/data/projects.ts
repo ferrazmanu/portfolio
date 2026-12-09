@@ -1,3 +1,7 @@
+import type { StaticImageData } from "next/image";
+
+import type { LocalizedText } from "@/components/desktop/types";
+
 import ActivitiesImage from "assets/images/80-activities-vercel-app.png";
 import DungeonToolsImage from "assets/images/dungeon-tools-vercel-app.png";
 import IsabellaImage from "assets/images/isabella-matokanovich-vercel-app.png";
@@ -8,8 +12,70 @@ import MoviesListImage from "assets/images/movies-list-labor-vercel-app.png";
 import JulianaCosplayerImage from "assets/images/juhcosplay-vercel-app.png";
 import TritecImage from "assets/images/tritec-vercel-app.png";
 import PrivateProjectImage from "assets/images/private-project.png";
+import SteamPricePredictorImage from "assets/images/steam-price-predictor-ai-vercel-app.png";
+import TableForgeImage from "assets/images/tableforge-com-br.png";
 
-export const PROJECTS_DATA = [
+export interface ProjectItem {
+  name: string;
+  link: string;
+  github?: string;
+  imageUrl: StaticImageData;
+  description: LocalizedText;
+  stack: string[];
+  date: LocalizedText;
+  featured?: boolean;
+}
+
+export const PROJECTS_DATA: ProjectItem[] = [
+  {
+    name: "TableForge",
+    link: "https://tableforge.com.br/",
+    imageUrl: TableForgeImage,
+    description: {
+      pt: "Ecossistema full-stack para RPG de mesa com app mobile, painel web para lojas parceiras, API .NET e oráculo de regras com IA (RAG + Gemini). Inclui matchmaking, campanhas, reservas de mesas e fichas interativas.",
+      en: "Full-stack tabletop RPG ecosystem featuring a mobile app, B2B web panel for partner stores, .NET API, and AI rules oracle (RAG + Gemini). Includes matchmaking, campaigns, table bookings, and interactive character sheets.",
+    },
+    stack: [
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      ".NET",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zod",
+    ],
+    date: {
+      pt: "2026 - Startup / Produto",
+      en: "2026 - Startup / Product",
+    },
+    featured: true,
+  },
+  {
+    name: "Steam Price Predictor",
+    link: "https://steam-price-predictor-ai.vercel.app/",
+    github: "https://github.com/ferrazmanu/SteamPricePredictor-AI",
+    imageUrl: SteamPricePredictorImage,
+    description: {
+      pt: "Aplicação full-stack de IA ponta a ponta (pipeline scikit-learn, API FastAPI e interface Next.js) para estimar preços de jogos na Steam via linguagem natural. Conecta Google Gemini com Tool Calling ao modelo treinado e garante alta disponibilidade com rotação automática de modelos e fallback determinístico sob rate limit.",
+      en: "End-to-end full-stack AI application (scikit-learn pipeline, FastAPI, and Next.js interface) that estimates Steam game prices from natural language. Connects Google Gemini via Tool Calling to the trained model and ensures high availability with automatic model rotation and deterministic fallback under rate limits.",
+    },
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "Google Gemini",
+      "scikit-learn",
+      "Pydantic",
+      "Docker",
+    ],
+    date: {
+      pt: "2026 - Projeto pessoal",
+      en: "2026 - Personal project",
+    },
+    featured: true,
+  },
   {
     name: "Tritec",
     link: "https://tritec.vercel.app/",
@@ -69,6 +135,7 @@ export const PROJECTS_DATA = [
       pt: "2024 - Avaliação Técnica",
       en: "2024 - Technical Assessment",
     },
+    featured: true,
   },
   {
     name: "MarvelApp",
