@@ -20,7 +20,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "React", level: 5 },
       { name: "Next.js", level: 5 },
       { name: "TypeScript", level: 5 },
-      { name: "Tailwind CSS", level: 5 },
+      { name: "Tailwind CSS", level: 4 },
       { name: "HTML & CSS", level: 5 },
       { name: "React Native / Expo", level: 4 },
     ],
@@ -28,13 +28,11 @@ export const skillGroups: SkillGroup[] = [
   {
     title: { pt: "IA, Dados & Back-end", en: "AI, Data & Back-end" },
     items: [
-      { name: "Python", level: 3, learning: true },
-      { name: "FastAPI", level: 3, learning: true },
-      { name: "Google Gemini / Tool Calling", level: 3, learning: true },
-      { name: "scikit-learn", level: 2, learning: true },
-      { name: "Docker", level: 2, learning: true },
-      { name: ".NET / C#", level: 3 },
-      { name: "PostgreSQL", level: 3 },
+      { name: "Python", level: 1, learning: true },
+      { name: "FastAPI", level: 1, learning: true },
+      { name: "Google Gemini / Tool Calling", level: 1, learning: true },
+      { name: "Docker", level: 1, learning: true },
+      { name: "PostgreSQL", level: 1 },
     ],
   },
   {
@@ -54,6 +52,12 @@ export const skillGroups: SkillGroup[] = [
       { name: "Design system", level: 4 },
       { name: { pt: "UI responsiva", en: "Responsive UI" }, level: 5 },
       { name: { pt: "Acessibilidade", en: "Accessibility" }, level: 4 },
+    ],
+  },
+  {
+    title: { pt: "Idiomas", en: "Languages" },
+    items: [
+      { name: { pt: "Português (Nativo)", en: "Portuguese (Native)" }, level: 5 },
       { name: { pt: "Inglês C2", en: "English C2" }, level: 5 },
     ],
   },
