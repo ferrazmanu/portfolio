@@ -29,7 +29,7 @@ export const desktopApps: DesktopAppConfig[] = [
     icon: <AboutIcon />,
     content: (t) => <AboutWindow t={t} />,
     iconPosition: { x: 36, y: 38 },
-    sizePreset: "sm",
+    sizePreset: "md",
     centerOnOpen: true,
   },
   {
@@ -70,7 +70,7 @@ export const desktopApps: DesktopAppConfig[] = [
     content: (t) => <SkillsWindow t={t} />,
     iconPosition: { x: 536, y: 82 },
     position: { x: 520, y: 126 },
-    sizePreset: "sm",
+    sizePreset: "lg",
   },
   {
     id: "games",

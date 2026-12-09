@@ -4,11 +4,13 @@ import DivulgImage from "assets/images/divulg.png";
 import FranciscoOneImage from "assets/images/francisco1.jpeg";
 import FranciscoTwoImage from "assets/images/francisco2.jpeg";
 import FranciscoThreeImage from "assets/images/francisco3.jpeg";
+import GatoPretoImage from "assets/images/gato-preto.jpg";
 import LunaImage from "assets/images/luna.jpeg";
 import NewFaviconImage from "assets/images/new-favicon.png";
 import OliverImage from "assets/images/oliver.jpeg";
 import ProfileImage from "assets/images/eu.jpg";
 import UrsulaImage from "assets/images/ursula.jpeg";
+import WrappedHayleyImage from "assets/images/wrapped-hayley.jpg";
 
 import type { PreviewImageItem } from "@/components/image-preview-content/image-preview-content";
 
@@ -93,6 +95,20 @@ export const imagesWindowItems: ImagesWindowItem[] = [
     id: "divulg",
     title: "divulg.png",
     src: DivulgImage,
+    type: "image",
+    category: "easter-eggs",
+  },
+  {
+    id: "wrapped-hayley",
+    title: "wrapped-hayley.jpg",
+    src: WrappedHayleyImage,
+    type: "image",
+    category: "easter-eggs",
+  },
+  {
+    id: "gato-preto",
+    title: "gato-preto.jpg",
+    src: GatoPretoImage,
     type: "image",
     category: "easter-eggs",
   },
