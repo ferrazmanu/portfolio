@@ -31,7 +31,7 @@ interface YTNamespace {
       events?: {
         onReady?: () => void;
         onStateChange?: (event: YTPlayerEvent) => void;
-        onError?: () => void;
+        onError?: (event: YTPlayerEvent) => void;
       };
     },
   ) => YTPlayerInstance;
@@ -55,6 +55,7 @@ const YOUTUBE_SCRIPT_SRC = "https://www.youtube.com/iframe_api";
 export function RetroAudioHost() {
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
+  const consecutiveErrorsRef = useRef(0);
   const setController = usePlayerStore((state) => state.setController);
   const setIsReady = usePlayerStore((state) => state.setIsReady);
   const setStatus = usePlayerStore((state) => state.setStatus);
@@ -81,6 +82,7 @@ export function RetroAudioHost() {
           disablekb: 1,
           fs: 0,
           modestbranding: 1,
+          origin: window.location.origin,
           playsinline: 1,
           rel: 0,
         },
@@ -130,6 +132,7 @@ export function RetroAudioHost() {
             const endedState = states?.ENDED ?? 0;
 
             if (event.data === playingState) {
+              consecutiveErrorsRef.current = 0;
               setStatus("playing");
               setErrorTrackId(null);
             } else if (event.data === pausedState) {
@@ -148,6 +151,14 @@ export function RetroAudioHost() {
             if (isDisposed) return;
             const state = usePlayerStore.getState();
             const failedTrack = PLAYER_TRACKS[state.currentIndex];
+            consecutiveErrorsRef.current += 1;
+
+            if (consecutiveErrorsRef.current < PLAYER_TRACKS.length) {
+              nextTrack();
+              return;
+            }
+
+            consecutiveErrorsRef.current = 0;
             setErrorTrackId(failedTrack.id);
             setStatus("error");
           },
