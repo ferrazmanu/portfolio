@@ -6,6 +6,7 @@ import ActivitiesImage from "assets/images/80-activities-vercel-app.png";
 import DungeonToolsImage from "assets/images/dungeon-tools-vercel-app.png";
 import IsabellaImage from "assets/images/isabella-matokanovich-vercel-app.png";
 import MarvelAppImage from "assets/images/marvel-app-pl-vercel-app.png";
+import MonopolyDealRefereeImage from "assets/images/monopoly-deal-referee-ai-vercel-app.png";
 import PetLoveImage from "assets/images/pet-love-eta-vercel-app.png";
 import CatPalaceImage from "assets/images/www-catpalace-store.png";
 import MoviesListImage from "assets/images/movies-list-labor-vercel-app.png";
@@ -75,6 +76,30 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: "2026 - Personal project",
     },
     featured: true,
+  },
+  {
+    name: "Monopoly Deal Referee",
+    link: "https://monopoly-deal-referee-ai.vercel.app/",
+    github: "https://github.com/ferrazmanu/MonopolyDealReferee-AI",
+    imageUrl: MonopolyDealRefereeImage,
+    description: {
+      pt: "Árbitro de regras de Monopoly Deal com RAG (LangChain + ChromaDB) e Google Gemini, fundamentado no PDF oficial do jogo. Exibe trechos e páginas citadas como fonte, possui cache em memória e fallback automático entre modelos sob rate limit.",
+      en: "Monopoly Deal rules referee powered by RAG (LangChain + ChromaDB) and Google Gemini, grounded in the official rulebook PDF. Displays cited pages and snippets, with in-memory caching and automatic model fallback under rate limits.",
+    },
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "LangChain",
+      "ChromaDB",
+      "Google Gemini",
+      "Tailwind CSS",
+    ],
+    date: {
+      pt: "2026 - Projeto pessoal",
+      en: "2026 - Personal project",
+    },
   },
   {
     name: "Tritec",
